@@ -1001,7 +1001,7 @@
       time: state.selTime,
       name: state.name,
       email: state.email,
-      f: SOURCE_F
+      f: SOURCE_F || 'direct'   // 2026-12-07 印なしで来た予約は direct（空欄＝途中で落ちた分、と見分ける）
     }, onBooked, function () {
       showLoading(false);
       $('doBook').disabled = false;
@@ -1056,7 +1056,7 @@
       yuusen: YUUSEN,
       date: state.selDate,
       time: state.selTime,
-      f: SOURCE_F
+      f: SOURCE_F || 'direct'   // 2026-12-07 印なしで来た予約は direct（空欄＝途中で落ちた分、と見分ける）
     }, onHeld, function () {
       showLoading(false);
       $('doHold').disabled = false;
