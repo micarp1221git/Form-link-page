@@ -192,13 +192,6 @@
   <footer><div class="wrap">ボイストレーナーみか</div></footer>
   <div class="sticky" id="sticky"><a class="cta" href="#apply">モニターに応募する</a></div>
   <script>
-    // 12/16 までは事前登録の方の優先期間（12/9 みかさん）。12/17 0:00 からは下の 12/20 の文のまま
-    if (Date.now() < Date.parse('2026-12-17T00:00:00+09:00')) {
-      document.querySelectorAll('.limit').forEach(function (e) { e.innerHTML = '優先の応募期限 <b>12/16(水)</b> 23:59'; });
-      document.querySelectorAll('.deadline').forEach(function (e) { e.textContent = '優先の応募期限 12/16(水) 23:59'; });
-    }
-  </script>
-  <script>
     (function () {
       var v = document.getElementById('video');
       v.querySelector('button').addEventListener('click', function () {
