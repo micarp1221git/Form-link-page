@@ -34,9 +34,26 @@
     .body p { margin-bottom:18px; }
     .who { padding:14px 0; border-top:1px solid var(--line); border-bottom:1px solid var(--line); font-weight:700; }
     .first { color:var(--sub); font-size:14px; }
-    .cta { display:flex; align-items:center; justify-content:center; gap:12px; width:100%; max-width:420px; min-height:60px; margin-top:28px; padding:12px 20px; border:2px solid var(--coral); border-radius:3px; background:var(--peach); color:var(--ink); font-size:16px; font-weight:800; letter-spacing:.06em; text-decoration:none; }
+    /* 12/9 11:11 みかさん「1ページで」: フォームをこのページの中に置く。送り先は同じGoogleフォーム（回答・知らせ・12/14の自動締切はそのまま） */
+    .form { margin-top:28px; padding-top:24px; border-top:2px solid var(--ink); max-width:480px; }
+    .form h2 { margin:0 0 18px; font-size:18px; font-weight:800; letter-spacing:.06em; }
+    .field { margin-bottom:20px; }
+    .field label { display:block; margin-bottom:6px; font-size:15px; font-weight:800; line-height:1.6; }
+    .req { margin-left:6px; color:var(--coral); font-size:12px; }
+    .opt { margin-left:6px; color:var(--sub); font-size:12px; font-weight:700; }
+    .hint { display:block; margin:-2px 0 8px; color:var(--sub); font-size:13px; font-weight:500; line-height:1.6; }
+    .field input, .field textarea { display:block; width:100%; padding:12px 14px; border:1px solid #cfc6c2; border-radius:3px; background:#fff; color:var(--ink); font:inherit; font-size:16px; line-height:1.6; letter-spacing:.02em; }
+    .field textarea { min-height:96px; resize:vertical; }
+    .field input:focus, .field textarea:focus { outline:2px solid var(--coral); outline-offset:0; border-color:var(--coral); }
+    .err { display:none; margin-top:6px; color:#b4472a; font-size:13px; font-weight:700; }
+    .field.bad .err { display:block; }
+    .field.bad input, .field.bad textarea { border-color:#b4472a; }
+    .msg { margin-top:12px; color:#b4472a; font-size:14px; font-weight:700; }
+    .thanks { margin-top:28px; padding:24px 20px; border-top:3px solid var(--coral); background:#fff; box-shadow:0 0 0 1px var(--line) inset; font-weight:800; line-height:1.9; }
+    .cta { display:flex; align-items:center; justify-content:center; gap:12px; width:100%; max-width:420px; min-height:60px; margin-top:8px; padding:12px 20px; border:2px solid var(--coral); cursor:pointer; font-family:inherit; border-radius:3px; background:var(--peach); color:var(--ink); font-size:16px; font-weight:800; letter-spacing:.06em; text-decoration:none; }
     .cta::after { content:""; flex:none; width:8px; height:8px; border-top:2px solid var(--coral); border-right:2px solid var(--coral); transform:rotate(45deg); }
     .cta:hover { background:#fbdccd; }
+    .cta[disabled] { opacity:.6; cursor:default; }
     .l { display:inline-block; }
     .art img { display:block; width:100%; height:auto;
       /* 絵の地の色とページの地の差を見せない: 上と左右だけぼかす（人物は端に触れていない） */
@@ -58,20 +75,52 @@
       <p><span class="l">自分の声の印象は、</span><span class="l">自分では分かりにくいものです。</span><br><span class="l">他の人にどう聞こえているかが分かると、</span><span class="l">何を練習すればいいかが分かります。</span></p>
       <p class="who">お客さまや人前で話すお仕事の方へ。<br>1月から30日間、3名だけのモニターです。</p>
       <p class="first"><span class="l">くわしいご案内は、</span><span class="l">事前登録してくださった方に</span><span class="l">先にお送りします。</span><br><span class="l">その時点で3名に達したら、</span><span class="l">一般のご案内はありません。</span></p>
-      <a class="cta" href="https://docs.google.com/forms/d/e/1FAIpQLSfAdjxYnrJUpexqtVvW1P8bE7GmlKVOP_sqfFsau2TsLwbq3Q/viewform" target="_blank" rel="noopener">事前登録する（12/13(日)まで）</a>
+      <form class="form" id="reg" novalidate>
+        <h2>事前登録（12/13(日)まで）</h2>
+        <div class="field"><label for="f-name">お名前<span class="req">必須</span></label><span class="hint">ニックネーム・匿名でも大丈夫です。</span><input id="f-name" name="entry.1303777557" autocomplete="name" required><p class="err">お名前を入れてください</p></div>
+        <div class="field"><label for="f-mail">メール<span class="req">必須</span></label><input id="f-mail" name="entry.463774661" type="email" inputmode="email" autocomplete="email" required><p class="err">メールアドレスの形で入れてください</p></div>
+        <div class="field"><label for="f-scene">声で困っているのは、どんな場面ですか？ そのとき、どうなりますか？<span class="req">必須</span></label><span class="hint">（例：プレゼンで長く話すと、声がかれる）</span><textarea id="f-scene" name="entry.2128931908" required></textarea><p class="err">ひとことでも大丈夫です</p></div>
+        <div class="field"><label for="f-job">お仕事の種類<span class="opt">任意</span></label><span class="hint">（例：営業、接客、講師など）</span><input id="f-job" name="entry.1302742767"></div>
+        <button class="cta" type="submit" id="go">事前登録する</button>
+        <p class="msg" id="msg" hidden></p>
+      </form>
+      <p class="thanks" id="thanks" hidden tabindex="-1">事前登録ありがとうございます。<br><span class="l">くわしいご案内は12/14(月)に</span><span class="l">メールでお送りします。</span></p>
     </div>
     <div class="art"><img src="img/monitor-pre-illust.webp" width="1200" height="805" alt="話す人と、前のめりに聞く人"></div>
   </main>
   <script>
-  // 12/9 経路ごとの計測（mika-stamps と同じ口）。?f=note/line/community/x/insta を貼り分ける。f が無い訪問も数える
-  (function(){try{
-  if(!navigator.sendBeacon)return;
-  var f=(new URLSearchParams(location.search).get('f')||'').replace(/[^a-zA-Z0-9_-]/g,'').slice(0,20);
-  var U='https://sagyoudai.micarp1221.workers.dev/api/beacon';
-  var send=function(s){try{navigator.sendBeacon(U,JSON.stringify({p:'link',s:s,f:f}))}catch(e){}};
-  send('monitor-pre-visit');
-  var a=document.querySelector('a.cta');if(a)a.addEventListener('click',function(){send('monitor-pre-click')});
-  }catch(e){}})();
+  // 計測（mika-stamps と同じ口）。?f=note/line/community/x/insta を貼り分ける。f が無い訪問も数える
+  var mpF=(new URLSearchParams(location.search).get('f')||'').replace(/[^a-zA-Z0-9_-]/g,'').slice(0,20);
+  var mpSend=function(s){try{if(navigator.sendBeacon)navigator.sendBeacon('https://sagyoudai.micarp1221.workers.dev/api/beacon',JSON.stringify({p:'link',s:s,f:mpF}))}catch(e){}};
+  mpSend('monitor-pre-visit');
+  // 送り先＝先行登録のGoogleフォーム（no-cors なので中身は読めない。届いたかは回答の一覧で見る）
+  (function(){
+    var form=document.getElementById('reg'), go=document.getElementById('go'), msg=document.getElementById('msg');
+    var URL_='https://docs.google.com/forms/d/e/1FAIpQLSfAdjxYnrJUpexqtVvW1P8bE7GmlKVOP_sqfFsau2TsLwbq3Q/formResponse';
+    var MAIL=/^[^\s@＠]+@[^\s@＠]+\.[^\s@＠.]{2,}$/;
+    function check(){
+      var ok=true;
+      [['f-name',function(v){return v.length>0}],['f-mail',function(v){return MAIL.test(v)}],['f-scene',function(v){return v.length>0}]].forEach(function(c){
+        var el=document.getElementById(c[0]), good=c[1](el.value.trim());
+        el.closest('.field').classList.toggle('bad',!good); if(!good&&ok){ok=false;el.focus();}
+      });
+      return ok;
+    }
+    form.addEventListener('submit',function(ev){
+      ev.preventDefault(); msg.hidden=true;
+      if(!check())return;
+      var body=new URLSearchParams();
+      ['f-name','f-mail','f-scene','f-job'].forEach(function(id){var el=document.getElementById(id);body.append(el.name,el.value.trim());});
+      go.disabled=true; go.textContent='送っています…';
+      fetch(URL_,{method:'POST',mode:'no-cors',body:body}).then(function(){
+        mpSend('monitor-pre-submit');
+        form.hidden=true; var t=document.getElementById('thanks'); t.hidden=false; t.focus();
+      }).catch(function(){
+        go.disabled=false; go.textContent='事前登録する';
+        msg.textContent='送れませんでした。電波の良いところで、もう一度押してください。'; msg.hidden=false;
+      });
+    });
+  })();
   </script>
 </body>
 </html>
