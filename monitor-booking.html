@@ -57,7 +57,7 @@
   <div class="who" id="who"></div>
   <div class="card">
     <h1>声のレッスン 30日間モニター<br>日程のお申し込み</h1>
-    <p class="sub">Zoomレッスン 2回（1回45〜60分）<br>1月の月・水・金</p>
+    <p class="sub">Zoomレッスン 2回（1回45〜60分）<br>1月の月・水・金<br>初回のレッスンの日から30日間</p>
 
     <div class="view on" id="vLoading"><p class="loading">読み込み中…</p></div>
 
@@ -77,8 +77,8 @@
 
     <div class="view" id="vConfirm">
       <div class="picked">1回目: <b id="c1"></b><br>2回目: <b id="c2"></b></div>
-      <p class="note">ボタンを押すと、この2つの枠を10分間お取りして、お支払いのページに進みます。10分を過ぎると、ほかの方が選べるようになります。</p>
-      <button type="button" class="btn" id="goPay" onclick="hold()">この2つで決めてお支払いへ</button>
+      <p class="note">10分以内にお支払いいただくと、日程が確定します。</p>
+      <button type="button" class="btn" id="goPay" onclick="hold()">この2つの日程で決めてお支払いへ</button>
       <p class="err" id="holdErr"></p>
       <button type="button" class="link" onclick="backToFirst()">日程を選び直す</button>
     </div>
