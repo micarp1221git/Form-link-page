@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1">
-  <meta name="description" content="1月からの30日間モニター（3名・応募期限12/20）。お客さまや人前で話すお仕事の方へ。">
+  <meta name="description" content="1月からの30日間モニター（先着3名・12/15(火) 20:00 受付開始）。お客さまや人前で話すお仕事の方へ。">
   <meta name="robots" content="noindex">
   <title>30日間モニター 3名限定募集</title>
-  <meta property="og:title" content="30日間モニター 3名限定募集｜応募期限 12/20(日)">
+  <meta property="og:title" content="30日間モニター 先着3名｜12/15(火) 20:00 受付開始">
   <meta property="og:description" content="聞き返されずに、ちゃんと届く声へ。お客さまや人前で話すお仕事の方へ、1月から30日間のモニターです。">
   <meta property="og:image" content="https://micarp1221git.github.io/Form-link-page/img/monitor/ogp.jpg">
   <meta property="og:image:width" content="1200">
@@ -86,6 +86,21 @@
     .cond small { display:block; color:var(--sub); }
     .deadline { margin:14px 0 0; font-size:14px; font-weight:800; }
     .note { margin:4px 0 0; color:var(--sub); font-size:12px; font-weight:700; }
+    .topnote { margin:0 0 18px; padding:10px 14px; background:#fff; border-left:3px solid var(--coral); font-size:14px; font-weight:700; line-height:1.8; }
+    .cta.off { opacity:.6; cursor:default; pointer-events:none; letter-spacing:.04em; }
+    .cta.off::after { display:none; }
+    .cta.off { flex-direction:column; gap:2px; text-align:center; line-height:1.6; }
+
+    /* ⑥ お申し込みの流れ: 上から順に矢印でつなぐ */
+    .flow-list { list-style:none; margin:0; padding:0; max-width:620px; }
+    .flow-list li { position:relative; padding:14px 0 14px 18px; border-left:3px solid var(--coral); font-size:16px; font-weight:700; line-height:1.75; }
+    .flow-list li + li { margin-top:26px; }
+    .flow-list li + li::before { content:"↓"; position:absolute; left:-12px; top:-28px; color:var(--coral); font-size:18px; font-weight:800; }
+    .flow-list b { display:block; font-size:14px; letter-spacing:.04em; }
+    .flow-list small { display:block; color:var(--sub); font-size:14px; font-weight:500; }
+    .flow-prep { max-width:620px; margin:30px 0 0; padding:18px 20px; background:var(--paper); font-size:15px; line-height:1.9; }
+    .flow-prep p { margin:0; font-weight:800; }
+    .flow-prep ul { margin:6px 0 0; padding-left:1.2em; }
 
     footer { padding:28px 24px 100px; background:var(--paper); border-top:1px solid var(--line); color:var(--sub); font-size:12px; letter-spacing:.07em; }
     .sticky { position:fixed; left:0; right:0; bottom:0; z-index:20; display:none; padding:10px 16px calc(10px + env(safe-area-inset-bottom)); background:rgba(255,255,255,.96); border-top:1px solid var(--line); transform:translateY(110%); transition:transform .25s; }
@@ -116,10 +131,11 @@
       <div class="wrap hero-in">
         <div class="hero-txt">
           <p class="eyebrow">3名限定モニター募集</p>
+          <p class="topnote" id="topNote" hidden></p>
           <h1><span class="l">聞き返されずに、</span><span class="l">ちゃんと届く声へ。</span></h1>
           <p class="lead">お客さまや人前で話すお仕事の方へ。<br>1月から30日間のモニターです。</p>
-          <p class="limit">応募期限 <b>12/20(日)</b> 23:59</p>
-          <a class="cta" href="#apply">モニターに応募する</a>
+          <p class="limit">先着3名 ｜ 受付開始 <b>12/15(火)</b> 20:00</p>
+          <a class="cta" href="#apply">お申し込みについて</a>
         </div>
         <div class="hero-art"><img src="img/monitor/illust-hero.webp" width="1200" height="805" alt=""></div>
       </div>
@@ -172,7 +188,30 @@
       </div>
     </section>
 
-    <!-- ⑥ 値段 → 応募 -->
+    <!-- ⑥ お申し込みの流れ（12/9 17:14 みかさん: 12/15 20:00 より前に流れが分かって準備できるように） -->
+    <section class="section" id="flow">
+      <div class="wrap">
+        <h2>お申し込みの流れ</h2>
+        <ol class="flow-list">
+          <li><b>12/14(月) 朝</b>あなた専用のリンクが届く</li>
+          <li><b>12/15(火) 20:00</b>専用リンクから、レッスンの日を選ぶ<small>2回のレッスンは、別の日でお願いします</small></li>
+          <li>お支払い</li>
+          <li>確定のメールが届く<small>日時とZoomのご案内</small></li>
+          <li>1月、レッスン開始</li>
+        </ol>
+        <div class="flow-prep">
+          <p>レッスンの日時</p>
+          1月の 月・水・金 です。
+          <ul>
+            <li>日中 10:00〜16:00</li>
+            <li>夜 22:00〜</li>
+          </ul>
+          <small>夜の枠はあまりないので、日中の方が予約を取りやすいです。</small>
+        </div>
+      </div>
+    </section>
+
+    <!-- ⑦ 値段 → 申し込み -->
     <section class="section" id="apply">
       <div class="wrap">
         <h2>モニター価格</h2>
@@ -180,17 +219,39 @@
           <p class="regular">通常の声のパーソナルレッスン（3か月）<s>150,000円</s></p>
           <p class="mon-name">30日間モニター</p>
           <p class="mon-price">29,800円<small>（税込）</small></p>
-          <p class="lot">3名を超えたら、抽選とさせていただきます。</p>
-          <p class="cond"><span class="l">ご応募の条件は、このレッスンの内容や声のBefore-Afterを、</span><span class="l">SNSでご紹介させていただけることです。</span><small>お名前は匿名でもOKです。</small></p>
-          <a class="cta" href="https://docs.google.com/forms/d/e/1FAIpQLSe3yeDJGZ0NDm09gfmbpsKt6A7K-5ophq2w09qTOOagJsfz1g/viewform" target="_blank" rel="noopener">モニターに応募する</a>
-          <p class="deadline">応募期限 12/20(日) 23:59</p>
-          <p class="note">お支払いは、モニターに決まった方にご案内します。</p>
+          <p class="lot">先着3名です。</p>
+          <p class="cond"><span class="l">レッスンの内容や声のBefore-Afterを、</span><span class="l">SNSでご紹介させていただきます。</span><small>お名前は匿名でもOKです。顔出しもなしでOKです。</small></p>
+          <a class="cta off" id="applyBtn" aria-disabled="true" tabindex="-1"><span class="l">12/15(火) 20:00 から</span><span class="l">申し込めます</span></a>
+          <p class="deadline" id="applyNote">この時間になったら、ページを読み込み直してください。</p>
+          <p class="note">日程を選んだら、お支払いへ進みます。</p>
         </div>
       </div>
     </section>
   </main>
   <footer><div class="wrap">ボイストレーナーみか</div></footer>
-  <div class="sticky" id="sticky"><a class="cta" href="#apply">モニターに応募する</a></div>
+  <div class="sticky" id="sticky"><a class="cta" href="#apply">お申し込みについて</a></div>
+  <script>
+    // 申し込みボタン（12/9 17:29 みかさん）
+    //   専用リンク（?t=）あり: 上に「あなた専用」。12/15(火) 20:00 までは押せない（読み込み直しの案内）→ 20:00 から予約ページへ t= を渡す
+    //   専用リンクなし: 参考ページの案内を上とボタンの所に出し、ボタンは押せないまま
+    (function () {
+      var OPEN = Date.parse('2026-12-15T20:00:00+09:00');
+      var t = (new URLSearchParams(location.search).get('t') || '').replace(/[^A-Za-z0-9_-]/g, '');
+      var b = document.getElementById('applyBtn'), n = document.getElementById('applyNote'), top = document.getElementById('topNote');
+      var REF = 'このページは参考ページです。お申し込みは、お送りする専用のリンクからお願いします。';
+      if (!t) {
+        top.textContent = REF; top.hidden = false;
+        b.innerHTML = '<span class="l">お申し込みは、</span><span class="l">お送りする専用のリンクから</span>';
+        n.textContent = REF;
+        return;
+      }
+      top.textContent = 'あなた専用のお申し込みページです。'; top.hidden = false;
+      if (Date.now() < OPEN) return;
+      b.className = 'cta'; b.removeAttribute('aria-disabled'); b.removeAttribute('tabindex');
+      b.href = 'monitor-booking.html?t=' + encodeURIComponent(t); b.textContent = 'モニターに申し込む';
+      n.textContent = '先着3名です。';
+    })();
+  </script>
   <script>
     (function () {
       var v = document.getElementById('video');
