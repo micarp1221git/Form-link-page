@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>30日間モニター 日程のお申し込み - ボイストレーナーみか</title>
+<!-- =====================================================================
+  30日間モニターの日程選び（2026-12-09）
+  - 専用リンク ?t=<合言葉> で開く。合言葉で、どなたのリンクかを予約GASが調べる（入力なし）
+  - 流れ: 1回目の日時 → 2回目の日時（別の日）→ 「この2つで決めてお支払いへ」→ 2枠を10分押さえる → 決済ページ
+  - 申し込みは 2026-12-15 20:00 から。それより前は予約GASが押さえを断る（このページの表示だけで止めていない）
+  - 3人目のお支払いのあとは「受付終了」＋キャンセル待ちのボタンだけ
+  - 予約GAS: 06_Projects/20260703_予約システム/gas/seed_1209_monitor_booking.gs（kmb…）
+===================================================================== -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --coral: #E8815B; --coral-deep: #C9663F; --coral-soft: #FDEFE8; --coral-line: #F3DDD2;
+    --bg: #FFF8F5; --ink: #3D3535; --ink-soft: #8A766F; --card: #FFFFFF;
+    --shadow: 0 10px 34px rgba(201, 102, 63, .10);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { font-family: 'Noto Sans JP', sans-serif; color: var(--ink); background: var(--bg); min-height: 100vh; line-height: 1.7; padding: 20px 16px 56px; }
+  .wrap { max-width: 520px; margin: 0 auto; }
+  .who { text-align: center; font-size: 13px; color: var(--coral-deep); font-weight: 500; letter-spacing: .04em; padding: 6px 0 14px; }
+  .card { background: var(--card); border: 1px solid var(--coral-line); border-radius: 20px; box-shadow: var(--shadow); padding: 24px 22px 26px; }
+  h1 { font-size: 20px; font-weight: 700; line-height: 1.45; letter-spacing: .03em; }
+  .sub { margin-top: 6px; font-size: 13px; color: var(--ink-soft); }
+  .view { display: none; margin-top: 20px; }
+  .view.on { display: block; }
+  h2 { font-size: 15px; font-weight: 700; margin-bottom: 10px; }
+  .note { font-size: 13px; color: var(--ink-soft); margin-bottom: 12px; }
+  .day { border-top: 1px dashed var(--coral-line); padding: 10px 0; }
+  .day:first-child { border-top: 0; }
+  .day-label { font-size: 14px; font-weight: 500; margin-bottom: 6px; }
+  .times { display: flex; flex-wrap: wrap; gap: 8px; }
+  .t { border: 1px solid var(--coral-line); background: #fff; color: var(--ink); border-radius: 999px; padding: 6px 14px; font-size: 14px; font-family: inherit; cursor: pointer; }
+  .t.eve { border-color: var(--coral); }
+  .t:hover { background: var(--coral-soft); }
+  .picked { background: var(--coral-soft); border-radius: 14px; padding: 12px 14px; margin-bottom: 14px; font-size: 14px; }
+  .picked b { font-weight: 700; }
+  .btn { display: block; width: 100%; border: 2px solid var(--coral-deep); background: #fff; color: var(--coral-deep); font-family: inherit; font-size: 16px; font-weight: 700; border-radius: 999px; padding: 13px 16px; cursor: pointer; margin-top: 10px; }
+  .btn:disabled { opacity: .5; cursor: default; }
+  .link { background: none; border: 0; color: var(--ink-soft); font-family: inherit; font-size: 13px; text-decoration: underline; cursor: pointer; margin-top: 12px; display: block; margin-left: auto; margin-right: auto; }
+  .msg { font-size: 15px; line-height: 1.9; white-space: pre-line; }
+  .err { color: #B5483A; font-size: 13px; margin-top: 10px; min-height: 1em; }
+  .loading { text-align: center; color: var(--ink-soft); font-size: 13px; padding: 20px 0; }
+  .foot { text-align: center; font-size: 11px; color: var(--ink-soft); margin-top: 18px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="who" id="who"></div>
+  <div class="card">
+    <h1>声のレッスン 30日間モニター<br>日程のお申し込み</h1>
+    <p class="sub">Zoomレッスン 2回（1回45〜60分）<br>1月の月・水・金</p>
+
+    <div class="view on" id="vLoading"><p class="loading">読み込み中…</p></div>
+
+    <div class="view" id="vFirst">
+      <h2>1回目の日時を選んでください</h2>
+      <p class="note">夜は 22:00 の枠がある日だけです。</p>
+      <div id="firstList"></div>
+    </div>
+
+    <div class="view" id="vSecond">
+      <div class="picked">1回目: <b id="p1"></b></div>
+      <h2>2回目の日時を選んでください</h2>
+      <p class="note">1回目とは別の日を選んでください。</p>
+      <div id="secondList"></div>
+      <button type="button" class="link" onclick="backToFirst()">1回目を選び直す</button>
+    </div>
+
+    <div class="view" id="vConfirm">
+      <div class="picked">1回目: <b id="c1"></b><br>2回目: <b id="c2"></b></div>
+      <p class="note">ボタンを押すと、この2つの枠を10分間お取りして、お支払いのページに進みます。10分を過ぎると、ほかの方が選べるようになります。</p>
+      <button type="button" class="btn" id="goPay" onclick="hold()">この2つで決めてお支払いへ</button>
+      <p class="err" id="holdErr"></p>
+      <button type="button" class="link" onclick="backToFirst()">日程を選び直す</button>
+    </div>
+
+    <div class="view" id="vMsg">
+      <p class="msg" id="msg"></p>
+      <button type="button" class="btn" id="waitBtn" style="display:none" onclick="wait()">キャンセル待ちを希望する</button>
+      <p class="err" id="waitErr"></p>
+    </div>
+  </div>
+  <p class="foot">ご不明な点は mail@info.voice-mika.com までどうぞ。</p>
+</div>
+
+<script>
+  var GAS_EXEC_URL = 'https://script.google.com/macros/s/AKfycbwIr7zgoPhtJBHyeFsdj1H-KTLZIOlM_VKPTfoTnT5Ia6n60AlBT9WW1-t6S_XDYYRP3A/exec';
+  var Q = new URLSearchParams(location.search);
+  var TOKEN = (Q.get('t') || '').replace(/[^A-Za-z0-9]/g, '').slice(0, 48);
+  var TY = Q.get('ty') === 'monitor-test' ? 'monitor-test' : 'monitor';
+  var DOW = ['日', '月', '火', '水', '木', '金', '土'];
+  var first = null, second = null;
+
+  function $(id) { return document.getElementById(id); }
+  function show(id) { ['vLoading', 'vFirst', 'vSecond', 'vConfirm', 'vMsg'].forEach(function (v) { $(v).classList.toggle('on', v === id); }); }
+  function label(ymd, hm) { var p = ymd.split('-'); var d = new Date(+p[0], +p[1] - 1, +p[2]); return (+p[1]) + '/' + (+p[2]) + '(' + DOW[d.getDay()] + ') ' + hm; }
+  function call(params, ok) {
+    params.ty = TY; params.t = TOKEN;
+    var qs = Object.keys(params).map(function (k) { return encodeURIComponent(k) + '=' + encodeURIComponent(params[k]); }).join('&');
+    fetch(GAS_EXEC_URL + '?' + qs, { method: 'GET', credentials: 'omit', redirect: 'follow' })
+      .then(function (r) { return r.json(); }).then(ok)
+      .catch(function () { message('ただいま読み込めません。\n少し時間をおいて、このページを開き直してください。'); });
+  }
+  function message(text, withWait) { $('msg').textContent = text; $('waitBtn').style.display = withWait ? 'block' : 'none'; show('vMsg'); }
+
+  function renderList(el, days, onPick) {
+    el.innerHTML = '';
+    var keys = Object.keys(days || {}).sort();
+    if (!keys.length) { el.innerHTML = '<p class="note">選べる枠がありません。</p>'; return; }
+    keys.forEach(function (ymd) {
+      var box = document.createElement('div'); box.className = 'day';
+      var p = ymd.split('-'); var d = new Date(+p[0], +p[1] - 1, +p[2]);
+      box.innerHTML = '<div class="day-label">' + (+p[1]) + '/' + (+p[2]) + '(' + DOW[d.getDay()] + ')</div>';
+      var row = document.createElement('div'); row.className = 'times';
+      days[ymd].forEach(function (hm) {
+        var b = document.createElement('button'); b.type = 'button'; b.className = 't' + (hm === '22:00' ? ' eve' : ''); b.textContent = hm;
+        b.onclick = function () { onPick(ymd, hm); };
+        row.appendChild(b);
+      });
+      box.appendChild(row); el.appendChild(box);
+    });
+  }
+
+  function load() {
+    show('vLoading');
+    if (!TOKEN) { message('このリンクは使えません。\nお送りしたメールのリンクから開いてください。'); return; }
+    call({ action: 'mstatus' }, function (r) {
+      if (r && r.label) $('who').textContent = r.label;
+      var st = r && r.state;
+      if (st === 'badLink') return message('このリンクは使えません。\nお送りしたメールのリンクから開いてください。');
+      if (st === 'mine') return message('お申し込みありがとうございます。\n確定のメールをお送りしています。\n1月にお会いできるのを楽しみにしています！');
+      if (st === 'closed') return message('受付終了しました。\nたくさんのご応募、ありがとうございます。\n\nキャンセルが出たときにご案内を希望される方は、下のボタンを押してください。', true);
+      if (st === 'notYet') {
+        message('お申し込みは 12/15(火) 20:00 に開きます。\nその時間になったら、このページを開き直してください。');
+        var ms = Date.parse(r.openAt) - Date.now();
+        if (ms > 0 && ms < 6 * 3600000) setTimeout(load, ms + 1500);
+        return;
+      }
+      if (st === 'open') { first = second = null; renderList($('firstList'), r.days, pickFirst); return show('vFirst'); }
+      message('ただいま読み込めません。\n少し時間をおいて、このページを開き直してください。');
+    });
+  }
+  function pickFirst(ymd, hm) {
+    first = { ymd: ymd, hm: hm }; $('p1').textContent = label(ymd, hm); show('vLoading');
+    call({ action: 'msecond', date: ymd, time: hm }, function (r) {
+      if (!r || !r.ok) return load();
+      renderList($('secondList'), r.days, pickSecond); show('vSecond');
+    });
+  }
+  function pickSecond(ymd, hm) {
+    second = { ymd: ymd, hm: hm };
+    $('c1').textContent = label(first.ymd, first.hm); $('c2').textContent = label(ymd, hm);
+    $('holdErr').textContent = ''; $('goPay').disabled = false; show('vConfirm');
+  }
+  function backToFirst() { load(); }
+  function hold() {
+    $('goPay').disabled = true; $('holdErr').textContent = '';
+    call({ action: 'mhold', d1: first.ymd, t1: first.hm, d2: second.ymd, t2: second.hm }, function (r) {
+      if (r && r.ok && r.hold) {
+        if (!r.hold.paymentLink) { $('holdErr').textContent = '2枠をお取りしました（試しのため、お支払いページはありません）。'; return; }
+        location.href = r.hold.paymentLink; return;
+      }
+      var c = r && r.code;
+      if (c === 'SLOT_TAKEN') { alert('申し訳ありません、選んだ枠がたった今埋まりました。もう一度お選びください。'); return load(); }
+      if (c === 'CLOSED' || c === 'NOTYET' || c === 'ALREADY' || c === 'BADLINK') return load();
+      $('goPay').disabled = false; $('holdErr').textContent = '混み合っています。少し待ってから、もう一度押してください。';
+    });
+  }
+  function wait() {
+    $('waitBtn').disabled = true;
+    call({ action: 'mwait' }, function (r) {
+      if (r && r.ok) { $('waitBtn').style.display = 'none'; $('msg').textContent = 'キャンセル待ちを承りました。\n枠が空いたら、メールでご連絡します。'; return; }
+      $('waitBtn').disabled = false; $('waitErr').textContent = 'うまく届きませんでした。もう一度押してください。';
+    });
+  }
+  load();
+</script>
+</body>
+</html>
