@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1">
+  <meta name="description" content="1月からの30日間モニター（3名・応募期限12/20）。お客さまや人前で話すお仕事の方へ。">
+  <meta name="robots" content="noindex">
+  <title>30日間モニター 3名限定募集</title>
+  <meta property="og:title" content="30日間モニター 3名限定募集｜応募期限 12/20(日)">
+  <meta property="og:description" content="前のめりに、聞いてもらえる声へ。お客さまや人前で話すお仕事の方へ、1月から30日間のモニターです。">
+  <meta property="og:image" content="https://micarp1221git.github.io/Form-link-page/img/monitor/ogp.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="805">
+  <meta property="og:url" content="https://micarp1221git.github.io/Form-link-page/monitor-30days.html">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://micarp1221git.github.io/Form-link-page/img/monitor/ogp.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* 声のスポットレッスンと同じ家族の色。ボタンは黒く塗らない（12/9 みかさん「黒いのは重たそう」）。コーラルは線と印だけ */
+    :root { --coral:#e8815b; --ink:#3d3535; --sub:#6d6462; --paper:#fff8f5; --mist:#f6f3f1; --line:#ded8d5; --peach:#fde9df; }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; -webkit-text-size-adjust:100%; }
+    body { margin:0; min-width:320px; color:var(--ink); background:#fff; font-family:"Noto Sans JP", sans-serif; font-size:15px; font-weight:500; line-height:1.9; letter-spacing:.035em; overflow-x:hidden; }
+    h1,h2,p,ul { margin-top:0; }
+    h1,h2,p,li { word-break:auto-phrase; text-wrap:pretty; }
+    .l { display:inline-block; }
+    .wrap { width:min(1000px, calc(100% - 48px)); margin-inline:auto; }
+    .section { padding:88px 0; }
+    .eyebrow { display:inline-flex; align-items:center; gap:9px; margin-bottom:14px; color:var(--ink); font-size:13px; font-weight:800; letter-spacing:.14em; }
+    .eyebrow::before { content:""; width:22px; height:2px; background:var(--coral); }
+    h2 { margin-bottom:26px; font-size:clamp(22px, 3.2vw, 30px); line-height:1.5; letter-spacing:.06em; font-weight:800; }
+
+    /* ボタン: うすいピーチの地＋コーラルの線＋墨の文字 */
+    .cta { display:flex; align-items:center; justify-content:center; gap:12px; width:100%; max-width:420px; min-height:60px; padding:12px 24px; border:2px solid var(--coral); border-radius:3px; background:var(--peach); color:var(--ink); font-size:16px; font-weight:800; letter-spacing:.08em; text-decoration:none; transition:background .15s; }
+    .cta::after { content:""; width:8px; height:8px; border-top:2px solid var(--coral); border-right:2px solid var(--coral); transform:rotate(45deg); }
+    .cta:hover { background:#fbdccd; }
+
+    /* ① 最初の画面: 文字は左・絵は右（スマホは下） */
+    .hero { background:var(--paper); }
+    .hero-in { display:grid; grid-template-columns:1.05fr .95fr; align-items:center; gap:40px; padding:64px 0 72px; }
+    h1 { margin:0 0 20px; font-size:clamp(34px, 3.8vw, 44px); line-height:1.4; letter-spacing:.06em; font-weight:800; }
+    .lead { margin-bottom:22px; font-size:16px; font-weight:700; line-height:1.95; }
+    .limit { margin:0 0 26px; padding:10px 0; border-top:1px solid var(--line); border-bottom:1px solid var(--line); font-size:14px; font-weight:800; }
+    .limit b { font-size:18px; letter-spacing:.04em; }
+    .hero-art img { display:block; width:100%; height:auto; mix-blend-mode:multiply; }
+
+    /* ② Before-After: 動画が主役。説明は上に1行 */
+    .ba-in { display:grid; grid-template-columns:1fr auto; gap:48px; align-items:center; }
+    .ba-text p { font-size:16px; font-weight:700; }
+    .video { position:relative; width:300px; aspect-ratio:9/16; background:#1d2a5a; overflow:hidden; border:1px solid var(--line); }
+    .video button { position:absolute; inset:0; width:100%; height:100%; padding:0; border:0; cursor:pointer; background:center/cover no-repeat url("img/monitor/ba-poster.jpg"); }
+    .video button span { position:absolute; left:50%; top:50%; width:68px; height:68px; transform:translate(-50%,-50%); background:rgba(255,255,255,.94); border:1px solid var(--ink); border-radius:2px; }
+    .video button span::after { content:""; position:absolute; left:27px; top:21px; border-left:18px solid var(--ink); border-top:13px solid transparent; border-bottom:13px solid transparent; }
+    .video iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
+    .video-cap { margin:10px 0 0; color:var(--sub); font-size:12px; }
+
+    /* ③ たとえば: 3行を大きく */
+    .scenes { background:var(--mist); }
+    .scene-list { list-style:none; margin:0; padding:0; max-width:680px; }
+    .scene-list li { position:relative; padding:18px 0 18px 30px; border-top:1px solid var(--line); font-size:19px; font-weight:800; line-height:1.7; }
+    .scene-list li:last-child { border-bottom:1px solid var(--line); }
+    .scene-list li::before { content:""; position:absolute; left:2px; top:1.35em; width:14px; height:7px; border-left:2px solid var(--coral); border-bottom:2px solid var(--coral); transform:rotate(-45deg); }
+
+    /* ④ 自分の声は */
+    .ear p { max-width:640px; font-size:16px; line-height:2.05; }
+
+    /* ⑤ 内容: 線で区切るだけ */
+    .menu { background:var(--paper); }
+    .menu-list { list-style:none; margin:0; padding:0; max-width:680px; }
+    .menu-list li { padding:16px 0; border-top:1px solid var(--line); font-size:16px; font-weight:700; line-height:1.8; }
+    .menu-list li:last-child { border-bottom:1px solid var(--line); }
+    .menu-list small { display:block; color:var(--sub); font-size:14px; font-weight:500; }
+
+    /* ⑥ 価格: 定価は小さく打ち消し → モニター価格を大きく */
+    .price-box { max-width:620px; padding:36px clamp(20px,5vw,48px) 40px; border-top:3px solid var(--coral); background:#fff; box-shadow:0 0 0 1px var(--line) inset; }
+    .regular { margin:0 0 6px; color:var(--sub); font-size:16px; font-weight:700; }
+    .regular s { font-size:22px; letter-spacing:.02em; margin-left:4px; text-decoration-color:var(--coral); text-decoration-thickness:2px; }
+    .mon-name { margin:18px 0 0; font-size:16px; font-weight:800; letter-spacing:.08em; }
+    .mon-price { margin:0 0 22px; font-size:clamp(42px, 6vw, 54px); font-weight:800; line-height:1.25; letter-spacing:.02em; }
+    .mon-price small { margin-left:6px; font-size:.32em; letter-spacing:.06em; }
+    .lot { margin:0 0 18px; font-size:14px; font-weight:700; }
+    .cond { margin:0 0 28px; padding:14px 0; border-top:1px solid var(--line); border-bottom:1px solid var(--line); font-size:14px; line-height:1.85; }
+    .cond small { display:block; color:var(--sub); }
+    .deadline { margin:14px 0 0; font-size:14px; font-weight:800; }
+    .note { margin:4px 0 0; color:var(--sub); font-size:12px; font-weight:700; }
+
+    footer { padding:28px 24px 100px; background:var(--paper); border-top:1px solid var(--line); color:var(--sub); font-size:12px; letter-spacing:.07em; }
+    .sticky { position:fixed; left:0; right:0; bottom:0; z-index:20; display:none; padding:10px 16px calc(10px + env(safe-area-inset-bottom)); background:rgba(255,255,255,.96); border-top:1px solid var(--line); transform:translateY(110%); transition:transform .25s; }
+    .sticky.on { transform:none; }
+    .sticky .cta { max-width:none; min-height:52px; font-size:15px; }
+
+    @media (max-width:760px) {
+      .wrap { width:calc(100% - 32px); }
+      .section { padding:60px 0; }
+      .hero-in { grid-template-columns:1fr; gap:22px; padding:36px 0 52px; }
+      h1 { font-size:min(31px, 8vw); letter-spacing:.03em; }
+      .lead { font-size:15px; }
+      .hero-art { order:2; max-width:320px; }
+      .hero-txt .cta { margin-top:4px; }
+      .ba-in { grid-template-columns:1fr; gap:18px; }
+      .video { width:min(72vw, 280px); }
+      .scene-list li { font-size:17px; padding-left:26px; }
+      .ear p, .menu-list li { font-size:15px; }
+      .price-box { padding:30px 18px 34px; }
+      .sticky { display:block; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <!-- ① 何の募集か → 見出し → 誰向け → 期限 → 応募。絵は「前のめりに聞いてもらえる」場面 -->
+    <section class="hero">
+      <div class="wrap hero-in">
+        <div class="hero-txt">
+          <p class="eyebrow">3名限定モニター募集</p>
+          <h1><span class="l">前のめりに、</span><span class="l">聞いてもらえる声へ。</span></h1>
+          <p class="lead">お客さまや人前で話すお仕事の方へ。<br>1月から30日間のモニターです。</p>
+          <p class="limit">応募期限 <b>12/20(日)</b> 23:59</p>
+          <a class="cta" href="#apply">モニターに応募する</a>
+        </div>
+        <div class="hero-art"><img src="img/monitor/illust-hero.webp" width="1200" height="805" alt=""></div>
+      </div>
+    </section>
+
+    <!-- ② 希望を先に: 実際の声の変化を見てもらう -->
+    <section class="section">
+      <div class="wrap ba-in">
+        <div class="ba-text">
+          <h2><span class="l">レッスン中の、</span><span class="l">声のBefore-After</span></h2>
+          <p><span class="l">声で相手を動かすレッスンをしている</span><span class="l">受講生さん。</span></p>
+        </div>
+        <div>
+          <div class="video" id="video">
+            <button type="button" aria-label="動画を再生する"><span></span></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ③ 読む人の毎日に置き換える -->
+    <section class="section scenes">
+      <div class="wrap">
+        <h2>たとえば、こんなふうに</h2>
+        <ul class="scene-list">
+          <li>「え？」と聞き返されない。</li>
+          <li><span class="l">長く話しても、</span><span class="l">喉が疲れない。</span></li>
+          <li><span class="l">大きな声を出さなくても、</span><span class="l">ちゃんと届く。</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ④ ひとりでは難しい理由 -->
+    <section class="section ear">
+      <div class="wrap">
+        <h2><span class="l">自分の声は、</span><span class="l">自分では分かりにくい</span></h2>
+        <p><span class="l">相手にどう聞こえているかが分かると、</span><span class="l">何を練習すればいいかが分かります。</span></p>
+        <p><span class="l">あなたの声が人にどう届いているかを、</span><span class="l">わたしがお伝えします。</span></p>
+      </div>
+    </section>
+
+    <!-- ⑤ もらえるもの（希望のあとに） -->
+    <section class="section menu">
+      <div class="wrap">
+        <h2>モニターの内容</h2>
+        <ul class="menu-list">
+          <li>Zoomレッスン 2回<small>1回45〜60分</small></li>
+          <li><span class="l">練習の録音を送っていただいたら、</span><span class="l">アドバイスをお返しします</span><small>30日間</small></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ⑥ 値段 → 応募 -->
+    <section class="section" id="apply">
+      <div class="wrap">
+        <h2>モニター価格</h2>
+        <div class="price-box">
+          <p class="regular">通常の声のパーソナルレッスン（3か月）<s>150,000円</s></p>
+          <p class="mon-name">30日間モニター</p>
+          <p class="mon-price">29,800円<small>（税込）</small></p>
+          <p class="lot">3名を超えたら、抽選とさせていただきます。</p>
+          <p class="cond"><span class="l">ご応募の条件は、このレッスンの内容や声のBefore-Afterを、</span><span class="l">SNSでご紹介させていただけることです。</span><small>お名前は匿名でもOKです。</small></p>
+          <a class="cta" href="https://docs.google.com/forms/d/e/1FAIpQLSe3yeDJGZ0NDm09gfmbpsKt6A7K-5ophq2w09qTOOagJsfz1g/viewform" target="_blank" rel="noopener">モニターに応募する</a>
+          <p class="deadline">応募期限 12/20(日) 23:59</p>
+          <p class="note">お支払いは、モニターに決まった方にご案内します。</p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer><div class="wrap">ボイストレーナーみか</div></footer>
+  <div class="sticky" id="sticky"><a class="cta" href="#apply">モニターに応募する</a></div>
+  <script>
+    (function () {
+      var v = document.getElementById('video');
+      v.querySelector('button').addEventListener('click', function () {
+        v.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/V-uQdiyCl9A?autoplay=1&playsinline=1&rel=0" title="声のBefore-After" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';
+      });
+      var s = document.getElementById('sticky'), p = document.getElementById('apply');
+      function f() { var r = p.getBoundingClientRect(); s.classList.toggle('on', window.scrollY > 400 && (r.top > window.innerHeight || r.bottom < 0)); }
+      window.addEventListener('scroll', f, { passive: true }); f();
+    })();
+  </script>
+</body>
+</html>
