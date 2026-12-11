@@ -264,5 +264,9 @@
       window.addEventListener('scroll', f, { passive: true }); f();
     })();
   </script>
+<script>
+// 計測（monitor-pre と同じ口・2026-12-11）。?f=mail / mail-pre / insta などの印つきで、このページを開いた数を数える。失敗しても何も起きない
+(function(){try{var f=(new URLSearchParams(location.search).get('f')||'').replace(/[^a-zA-Z0-9_-]/g,'').slice(0,20);if(navigator.sendBeacon)navigator.sendBeacon('https://sagyoudai.micarp1221.workers.dev/api/beacon',JSON.stringify({p:'link',s:'monitor-lp-visit',f:f}))}catch(e){}})();
+</script>
 </body>
 </html>
