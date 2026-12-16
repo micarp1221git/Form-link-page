@@ -240,16 +240,26 @@
       var b = document.getElementById('applyBtn'), n = document.getElementById('applyNote'), top = document.getElementById('topNote');
       var REF = 'このページは参考ページです。お申し込みは、お送りする専用のリンクからお願いします。';
       if (!t) {
-        top.textContent = REF; top.hidden = false;
-        b.innerHTML = '<span class="l">お申し込みは、</span><span class="l">お送りする専用のリンクから</span>';
-        n.textContent = REF;
+        var ref = function () {
+          top.textContent = REF; top.hidden = false;
+          b.innerHTML = '<span class="l">お申し込みは、</span><span class="l">お送りする専用のリンクから</span>';
+          n.textContent = REF;
+        };
+        // 一般の方の入口（12/17〜・みかさん 12/16「LPで中身を読んだ方が、いきなり日程の画面へ」）。予約GASのスイッチが開いているときだけ、日程の画面へのボタンにする
+        var GAS = 'https://script.google.com/macros/s/AKfycbwIr7zgoPhtJBHyeFsdj1H-KTLZIOlM_VKPTfoTnT5Ia6n60AlBT9WW1-t6S_XDYYRP3A/exec';
+        fetch(GAS + '?action=mgen', { method: 'GET', credentials: 'omit', redirect: 'follow' }).then(function (r) { return r.json(); }).then(function (r) {
+          if (!r || !r.open) return ref();
+          b.className = 'cta'; b.removeAttribute('aria-disabled'); b.removeAttribute('tabindex');
+          b.href = 'monitor-booking.html'; b.textContent = 'モニターに申し込む';
+          n.textContent = '先着順です。';
+        }).catch(ref);
         return;
       }
       top.textContent = 'あなた専用のお申し込みページです。'; top.hidden = false;
       if (Date.now() < OPEN) return;
       b.className = 'cta'; b.removeAttribute('aria-disabled'); b.removeAttribute('tabindex');
       b.href = 'monitor-booking.html?t=' + encodeURIComponent(t); b.textContent = 'モニターに申し込む';
-      n.textContent = '先着3名です。';
+      n.textContent = '先着順です。';
     })();
   </script>
   <script>

@@ -97,7 +97,7 @@
   var TOKEN = (Q.get('t') || '').replace(/[^A-Za-z0-9]/g, '').slice(0, 48);
   var TY = Q.get('ty') === 'monitor-test' ? 'monitor-test' : 'monitor';
   var DOW = ['日', '月', '火', '水', '木', '金', '土'];
-  var first = null, second = null;
+  var first = null, second = null, GENERAL = false;
 
   function $(id) { return document.getElementById(id); }
   function show(id) { ['vLoading', 'vFirst', 'vSecond', 'vConfirm', 'vMsg'].forEach(function (v) { $(v).classList.toggle('on', v === id); }); }
@@ -131,10 +131,28 @@
 
   function load() {
     show('vLoading');
-    if (!TOKEN) { message('このリンクは使えません。\nお送りしたメールのリンクから開いてください。'); return; }
+    if (!TOKEN) {
+      // 一般の方（12/17〜・みかさん 12/16「なんでアドレスと名前が要るの？このページなかったらだめ？」）:
+      //   名前もアドレスも聞かずに、いきなり日程へ。この端末で前に開いていれば同じ合言葉を使う（行を増やさない）
+      var KEY = 'kmgAnon:' + TY, saved = '';
+      try { saved = (localStorage.getItem(KEY) || '').replace(/[^A-Za-z0-9]/g, ''); } catch (e) {}
+      if (saved) { TOKEN = saved; GENERAL = true; return load(); }
+      call({ action: 'manon' }, function (r) {
+        if (r && r.ok && r.t) {
+          TOKEN = String(r.t).replace(/[^A-Za-z0-9]/g, '').slice(0, 48); GENERAL = true;
+          try { localStorage.setItem(KEY, TOKEN); } catch (e) {}
+          return load();
+        }
+        if (r && r.code === 'FULL') return message('受付終了しました。\nたくさんのご応募、ありがとうございます。');
+        if (r && r.code === 'BUSY') return message('混み合っています。\n少し時間をおいて、このページを開き直してください。');
+        message('このリンクは使えません。\nお送りしたメールのリンクから開いてください。');
+      });
+      return;
+    }
     call({ action: 'mstatus' }, function (r) {
-      if (r && r.label) $('who').textContent = r.label;
+      if (r && r.label && !GENERAL) $('who').textContent = r.label;   // 一般の方には「あなた専用のリンクです」を出さない
       var st = r && r.state;
+      if (st === 'badLink' && GENERAL) { try { localStorage.removeItem('kmgAnon:' + TY); } catch (e) {} TOKEN = ''; GENERAL = false; return load(); }   // 前の合言葉が消えていたら作り直す
       if (st === 'badLink') return message('このリンクは使えません。\nお送りしたメールのリンクから開いてください。');
       if (st === 'mine') return message('お申し込みありがとうございます。\n確定のメールをお送りしています。\n1月にお会いできるのを楽しみにしています！');
       if (st === 'closed') return message('受付終了しました。\nたくさんのご応募、ありがとうございます。\n\nキャンセルが出たときにご案内を希望される方は、下のボタンを押してください。', true);
