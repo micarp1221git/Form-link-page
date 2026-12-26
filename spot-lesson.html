@@ -370,6 +370,9 @@
       var f=new URLSearchParams(location.search).get('f');
       if(f){f=f.replace(/[^A-Za-z0-9_-]/g,'').slice(0,40);}
       if(f){document.querySelectorAll('a.js-book').forEach(function(a){var u=new URL(a.href);u.searchParams.set('f',f);a.href=u.toString();});}
+      // 優先予約: ページに ?yuusen= があるときだけ、合言葉を予約ページへ渡す（2026-12-26）
+      var y=(new URLSearchParams(location.search).get('yuusen')||'').replace(/[^A-Za-z0-9]/g,'').slice(0,40);
+      if(y){document.querySelectorAll('a.js-book').forEach(function(a){var u=new URL(a.href);u.searchParams.set('yuusen',y);a.href=u.toString();});}
     }catch(e){}
     // スマホの予約バー: ヒーローのボタンが見えなくなったら出し、料金・締めのボタンが見えている間は隠す
     try{
