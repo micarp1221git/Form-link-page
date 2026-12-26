@@ -121,6 +121,14 @@
     .testimonial blockquote p { line-height: 2.05; }
     .testimonial strong { font-weight: 700; font-size: var(--subhead); line-height: 1.9; }
     .testimonial figcaption { margin-top: 30px; padding-left: 24px; font-size: var(--small); line-height: 1.9; }
+    .listen { padding-top: 80px; padding-bottom: 80px; }
+    .listen-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .listen button { display: flex; align-items: center; justify-content: center; gap: 12px; min-height: 76px; border: 1px solid var(--ink); border-radius: 0; background: var(--white); color: var(--ink); font: 700 var(--subhead)/1 "Noto Sans JP", sans-serif; }
+    .listen button.on { background: var(--ink); color: var(--white); }
+    .listen button:focus-visible { outline: 3px solid var(--coral); outline-offset: 5px; }
+    .mark { width: 0; height: 0; border: 9px solid transparent; border-left: 14px solid currentColor; border-right: 0; }
+    .on .mark { width: 14px; height: 14px; border: 0; background: currentColor; }
+    .listen-by { margin-top: 20px; font-size: var(--small); }
     .support { padding-bottom: 88px; }
     .support > h2 { margin-bottom: 28px; }
     .support-art { width: 100%; margin-bottom: 36px; }
@@ -255,6 +263,15 @@
       </figure>
     </section>
 
+    <section class="listen section" aria-labelledby="listen-heading">
+      <h2 id="listen-heading">声の聴きくらべ</h2>
+      <div class="listen-pair">
+        <button type="button" data-src="audio/before.m4a"><span class="mark" aria-hidden="true"></span>Before</button>
+        <button type="button" data-src="audio/after.m4a"><span class="mark" aria-hidden="true"></span>After</button>
+      </div>
+      <p class="listen-by">声のパーソナルコーチング 受講中の方</p>
+    </section>
+
     <section class="support section" aria-labelledby="support-heading">
       <h2 id="support-heading">コースの内容</h2>
       <img class="support-art" src="images/voice-practice.webp" alt="" width="1152" height="768" loading="lazy" decoding="async">
@@ -349,5 +366,16 @@
       <a class="button" href="#pricing">コースを申し込む</a>
     </footer>
   </main>
+<script>
+(() => {
+  const player = new Audio(); let now = null;
+  const stop = () => { player.pause(); if (now) now.classList.remove('on'); now = null; };
+  player.addEventListener('ended', stop);
+  document.querySelectorAll('.listen button').forEach(b => b.addEventListener('click', () => {
+    if (now === b) return stop();
+    stop(); now = b; b.classList.add('on'); player.src = b.dataset.src; player.play().catch(stop);
+  }));
+})();
+</script>
 </body>
 </html>
