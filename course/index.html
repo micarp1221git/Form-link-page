@@ -55,8 +55,8 @@
     p, dd { text-wrap: pretty; word-break: auto-phrase; }
     p + p { margin-top: 1.5em; }
     .phrase { display: inline-block; }
-    .section { padding: 88px 24px; }
-    .section > h2 { margin-bottom: 36px; }
+    .section { padding: 64px 24px; }
+    .section > h2 { margin-bottom: 28px; }
     .peach { background: var(--paper); }
     .button {
       display: flex;
@@ -78,17 +78,17 @@
     .button:active { outline: 2px solid var(--ink); outline-offset: 3px; }
     .button-secondary { background: transparent; color: var(--ink); }
     /* The first image describes the reader's destination, before the course details. */
-    .hero { padding-top: 58px; padding-bottom: 64px; }
+    .hero { padding-top: 44px; padding-bottom: 30px; }
     .hero h1 {
       font-size: var(--display);
       line-height: 1.5;
       letter-spacing: -.035em;
-      margin-bottom: 24px;
+      margin-bottom: 16px;
     }
     .hero-copy { line-height: 1.85; }
-    .hero-art { width: 100%; margin-block: 27px 32px; mix-blend-mode: multiply; }
+    .hero-art { width: 74%; margin: 14px auto 18px; mix-blend-mode: multiply; }
     /* More breathing room recalls ease; the tighter following section expresses doubt. */
-    .memory { padding-top: 120px; padding-bottom: 120px; }
+    .memory { padding-top: 72px; padding-bottom: 72px; }
     .memory > h2 { margin-bottom: 44px; }
     .memory p + p { margin-top: 40px; }
     .doubt { padding-top: 64px; padding-bottom: 72px; }
@@ -121,14 +121,7 @@
     .testimonial blockquote p { line-height: 2.05; }
     .testimonial strong { font-weight: 700; font-size: var(--subhead); line-height: 1.9; }
     .testimonial figcaption { margin-top: 30px; padding-left: 24px; font-size: var(--small); line-height: 1.9; }
-    .listen { padding-top: 80px; padding-bottom: 80px; }
-    .listen-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    .listen button { display: flex; align-items: center; justify-content: center; gap: 12px; min-height: 76px; border: 1px solid var(--ink); border-radius: 0; background: var(--white); color: var(--ink); font: 700 var(--subhead)/1 "Noto Sans JP", sans-serif; }
-    .listen button.on { background: var(--ink); color: var(--white); }
-    .listen button:focus-visible { outline: 3px solid var(--coral); outline-offset: 5px; }
-    .mark { width: 0; height: 0; border: 9px solid transparent; border-left: 14px solid currentColor; border-right: 0; }
-    .on .mark { width: 14px; height: 14px; border: 0; background: currentColor; }
-    .listen-by { margin-top: 20px; font-size: var(--small); }
+    .listen { padding-top: 124px; padding-bottom: 56px; }
     .support { padding-bottom: 88px; }
     .support > h2 { margin-bottom: 28px; }
     .support-art { width: 100%; margin-bottom: 36px; }
@@ -165,6 +158,25 @@
     .closing { padding-top: 88px; padding-bottom: 100px; }
     .closing > h2 { margin-bottom: 24px; }
     .closing .button { margin-top: 36px; }
+
+    /* 最初の画面の絵を、次の節との境にまたがせる＝絵の続きを見に下へ進む（線や矢印は置かない） */
+    .hero { position: relative; z-index: 1; padding-bottom: 0 !important; }
+    .hero .hero-art { margin-bottom: -84px !important; position: relative; }
+    /* 聴きくらべは動画の表紙を大きく見せる。再生の印と秒数で「押すと何が起きるか」を伝える */
+    .reel { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: -24px; padding-inline: 24px; scrollbar-width: none; }
+    .reel::-webkit-scrollbar { display: none; }
+    .watch { position: relative; flex: 0 0 74%; margin: 0; aspect-ratio: 9 / 16; background: var(--ink); overflow: hidden; scroll-snap-align: center; }
+    .watch video { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .watch-play { position: absolute; inset: 0; display: flex; align-items: flex-end; justify-content: flex-start; gap: 14px; padding: 0 0 14px 14px; border: 0; background: linear-gradient(#2F3B5200 78%, #2F3B5299); color: var(--white); cursor: pointer; }
+    .watch-mark { width: 52px; height: 52px; flex: none; border: 2px solid var(--white); border-radius: 50%; background: #2F3B5299; position: relative; }
+    .watch-mark::after { content: ""; position: absolute; left: 20px; top: 14px; border: 11px solid transparent; border-left: 17px solid var(--white); border-right: 0; }
+    .watch-time { font: 500 var(--body)/52px "Noto Sans JP", sans-serif; letter-spacing: .06em; }
+    .watch-play:focus-visible { outline: 3px solid var(--coral); outline-offset: -6px; }
+    .playing .watch-play { display: none; }
+    .listen-by { margin-top: 16px; font-size: var(--small); line-height: 1.8; }
+    .stay { position: fixed; left: 0; right: 0; bottom: 0; z-index: 5; display: flex; align-items: center; justify-content: center; min-height: 52px; padding-bottom: env(safe-area-inset-bottom); background: var(--white); border-top: 1px solid var(--ink); color: var(--ink); font-weight: 500; text-decoration: none; }
+    .stay[hidden] { display: none; }
+    @media (min-width: 600px) { .watch { flex-basis: 300px; } .stay { max-width: 640px; margin-inline: auto; } }
     @media (min-width: 600px) {
       .section { padding-inline: 48px; }
       .hero { padding-top: 72px; }
@@ -199,8 +211,17 @@
       <h1>快適な声を、<br>いつもの声に。</h1>
       <p class="hero-copy">声のパーソナルコーチング<br>3か月 ・ 半年 ・ 1年<br>オンライン（Zoom）</p>
       <img class="hero-art" src="images/voice-work.webp" alt="" width="1152" height="768" fetchpriority="high">
-      <a class="button" href="#pricing">コースと料金を見る</a>
     </header>
+
+    <section id="listen" class="listen section" aria-labelledby="listen-heading">
+      <h2 id="listen-heading"><span class="phrase">受講生さんの、</span><span class="phrase">Before-After</span></h2>
+      <div class="reel" tabindex="0">
+        <figure class="watch"><video src="video/iwatai.mp4" poster="images/iwatai-poster.jpg" preload="none" playsinline></video><button type="button" class="watch-play" aria-label="再生する"><span class="watch-mark" aria-hidden="true"></span><span class="watch-time">47秒</span></button></figure>
+        <figure class="watch"><video src="video/ken.mp4" poster="images/ken-poster.jpg" preload="none" playsinline></video><button type="button" class="watch-play" aria-label="再生する"><span class="watch-mark" aria-hidden="true"></span><span class="watch-time">47秒</span></button></figure>
+        <figure class="watch"><video src="video/pochita.mp4" poster="images/pochita-poster.jpg" preload="none" playsinline></video><button type="button" class="watch-play" aria-label="再生する"><span class="watch-mark" aria-hidden="true"></span><span class="watch-time">61秒</span></button></figure>
+      </div>
+      <p class="listen-by">（音が出ます）</p>
+    </section>
 
     <section class="memory section" aria-labelledby="memory-heading">
       <h2 id="memory-heading"><span class="phrase">「あ、いまの声、</span><span class="phrase">ラクかも」</span></h2>
@@ -228,7 +249,7 @@
       </div>
     </section>
 
-    <section class="journey section" aria-labelledby="journey-heading">
+    <section id="journey" class="journey section" aria-labelledby="journey-heading">
       <h2 id="journey-heading">3か月の流れ</h2>
       <div class="timeline">
         <article class="month">
@@ -250,8 +271,8 @@
       <p class="journey-note"><span class="phrase">進め方は、あなたの声に合わせて</span><span class="phrase">変えていきます。</span></p>
     </section>
 
-    <section class="testimonial section peach" aria-labelledby="testimonial-heading">
-      <h2 id="testimonial-heading">受講中の方の声</h2>
+    <section id="voice" class="testimonial section peach" aria-labelledby="testimonial-heading">
+      <h2 id="testimonial-heading">受けた方の声</h2>
       <figure>
         <blockquote>
           <p>「先日60分のセミナー＋30分の質疑のミーティングあったんですが、のどが疲れなかったです。</p>
@@ -261,18 +282,17 @@
         </blockquote>
         <figcaption>声のパーソナルコーチング 受講中の方<br>（いただいた感想から抜粋）</figcaption>
       </figure>
+      <figure>
+        <blockquote>
+          <p>「一番の違いは、<strong>話し続けることに対して疲れなくなった</strong>こと。</p>
+          <p>以前は資料説明で急いで話そうとして言葉に詰まったり、話し終わった後ひどく疲れていたんですが、この3か月でそれがすごく減りました。</p>
+          <p>間を意識したことで説明量は減ったけれど、<strong>「ここが大事です」ということを伝えられるようになりました。</strong>」</p>
+        </blockquote>
+        <figcaption>3か月のコースを終えた方<br>（最終回の振り返りから抜粋）</figcaption>
+      </figure>
     </section>
 
-    <section class="listen section" aria-labelledby="listen-heading">
-      <h2 id="listen-heading">声の聴きくらべ</h2>
-      <div class="listen-pair">
-        <button type="button" data-src="audio/before.m4a"><span class="mark" aria-hidden="true"></span>Before</button>
-        <button type="button" data-src="audio/after.m4a"><span class="mark" aria-hidden="true"></span>After</button>
-      </div>
-      <p class="listen-by">声のパーソナルコーチング 受講中の方</p>
-    </section>
-
-    <section class="support section" aria-labelledby="support-heading">
+    <section id="support" class="support section" aria-labelledby="support-heading">
       <h2 id="support-heading">コースの内容</h2>
       <img class="support-art" src="images/voice-practice.webp" alt="" width="1152" height="768" loading="lazy" decoding="async">
       <dl class="support-list">
@@ -366,15 +386,16 @@
       <a class="button" href="#pricing">コースを申し込む</a>
     </footer>
   </main>
+  <a class="stay" href="#pricing" hidden>コースと料金を見る</a>
 <script>
 (() => {
-  const player = new Audio(); let now = null;
-  const stop = () => { player.pause(); if (now) now.classList.remove('on'); now = null; };
-  player.addEventListener('ended', stop);
-  document.querySelectorAll('.listen button').forEach(b => b.addEventListener('click', () => {
-    if (now === b) return stop();
-    stop(); now = b; b.classList.add('on'); player.src = b.dataset.src; player.play().catch(stop);
-  }));
+  const boxes = [...document.querySelectorAll('.watch')];
+  boxes.forEach(box => { const v = box.querySelector('video'), b = box.querySelector('.watch-play');
+    b.addEventListener('click', () => { boxes.forEach(o => { if (o !== box) o.querySelector('video').pause(); }); box.classList.add('playing'); v.controls = true; v.play().catch(() => {}); });
+    v.addEventListener('ended', () => { box.classList.remove('playing'); v.controls = false; v.load(); }); });
+  const stay = document.querySelector('.stay'), voice = document.getElementById('voice'), price = document.getElementById('pricing');
+  const tick = () => { const y = scrollY + innerHeight; stay.hidden = !(y > voice.offsetTop + voice.offsetHeight && scrollY + innerHeight * .6 < price.offsetTop); };
+  addEventListener('scroll', tick, { passive: true }); tick();
 })();
 </script>
 </body>
